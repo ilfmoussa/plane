@@ -7,6 +7,7 @@
 import { useEffect } from "react";
 import { observer } from "mobx-react";
 import useSWR from "swr";
+import { AUTO_REFRESH_INTERVAL, isAutoRefreshPaused } from "@/helpers/auto-refresh.helper";
 // plane imports
 import { useTranslation } from "@plane/i18n";
 import type { TIssue } from "@plane/types";
@@ -46,7 +47,9 @@ export const IssueDetailsPage = observer(function IssueDetailsPage({ params }: R
   // fetching issue details
   const { data, isLoading, error } = useSWR<TIssue, Error & { status?: number }>(
     `ISSUE_DETAIL_${workspaceSlug}_${projectIdentifier}_${sequence_id}`,
-    () => fetchIssueWithIdentifier(workspaceSlug.toString(), projectIdentifier, sequence_id)
+    () => fetchIssueWithIdentifier(workspaceSlug.toString(), projectIdentifier, sequence_id),
+    // fork « factory » : la page du ticket se recharge seule (commentaires des agents)
+    { refreshInterval: AUTO_REFRESH_INTERVAL, isPaused: isAutoRefreshPaused }
   );
 
   // derived values

@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useEffect } from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
 import useSWR from "swr";
@@ -15,6 +16,7 @@ import { Spinner } from "@plane/blocks/spinner";
 import { ProjectLevelWorkItemFiltersHOC } from "@/components/work-item-filters/filters-hoc/project-level";
 import { WorkItemFiltersRow } from "@/components/work-item-filters/filters-row";
 // hooks
+import { AUTO_REFRESH_INTERVAL, isAutoRefreshPaused } from "@/helpers/auto-refresh.helper";
 import { useIssues } from "@/hooks/store/use-issues";
 import { IssuesStoreContext } from "@/hooks/use-issue-layout-store";
 // local imports
@@ -62,6 +64,16 @@ export const ProjectLayoutRoot = observer(function ProjectLayoutRoot() {
     },
     { revalidateIfStale: false, revalidateOnFocus: false }
   );
+
+  // fork « factory » : recharge les tickets en arrière-plan, avec la pagination en place
+  useEffect(() => {
+    if (!workspaceSlug || !projectId) return;
+    const timer = setInterval(() => {
+      if (isAutoRefreshPaused()) return;
+      issues?.fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation")?.catch(() => {});
+    }, AUTO_REFRESH_INTERVAL);
+    return () => clearInterval(timer);
+  }, [issues, workspaceSlug, projectId]);
 
   if (!workspaceSlug || !projectId || !workItemFilters) return <></>;
   return (

@@ -15,6 +15,7 @@ import { setPromiseToast, setToast } from "@plane/blocks/toast";
 import type { IWorkItemPeekOverview, TIssue } from "@plane/types";
 import { EIssueServiceType, EIssuesStoreType } from "@plane/types";
 // hooks
+import { AUTO_REFRESH_INTERVAL, isAutoRefreshPaused } from "@/helpers/auto-refresh.helper";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useIssues } from "@/hooks/store/use-issues";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -222,6 +223,9 @@ export const IssuePeekOverview = observer(function IssuePeekOverview(props: IWor
       revalidateIfStale: false,
       revalidateOnFocus: false,
       revalidateOnReconnect: false,
+      // fork « factory » : le ticket ouvert se recharge seul (commentaires des agents)
+      refreshInterval: AUTO_REFRESH_INTERVAL,
+      isPaused: isAutoRefreshPaused,
     }
   );
 

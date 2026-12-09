@@ -521,6 +521,7 @@
       "label": "Trier par",
       "manual": "Manuel - Classement",
       "last_created": "Dernier créé",
+      "first_created": "Premier créé",
       "last_updated": "Dernière mise à jour",
       "start_date": "Date de début",
       "due_date": "Date d’échéance",

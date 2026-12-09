@@ -133,6 +133,8 @@ export const ISSUE_ORDER_BY_OPTIONS: {
 }[] = [
   { key: "sort_order", titleTranslationKey: "common.order_by.manual" },
   { key: "-created_at", titleTranslationKey: "common.order_by.last_created" },
+  // fork « factory » : du plus ancien au plus récent, donc par numéro de ticket croissant
+  { key: "created_at", titleTranslationKey: "common.order_by.first_created" },
   { key: "-updated_at", titleTranslationKey: "common.order_by.last_updated" },
   { key: "start_date", titleTranslationKey: "common.order_by.start_date" },
   { key: "target_date", titleTranslationKey: "common.order_by.due_date" },

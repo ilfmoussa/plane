@@ -521,6 +521,7 @@
       "label": "並び順",
       "manual": "手動 - ランク",
       "last_created": "最終作成日",
+      "first_created": "First created",
       "last_updated": "最終更新日",
       "start_date": "開始日",
       "due_date": "期限日",

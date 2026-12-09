@@ -521,6 +521,7 @@
       "label": "排序依據",
       "manual": "手動 - 排名",
       "last_created": "最後建立",
+      "first_created": "First created",
       "last_updated": "最後更新",
       "start_date": "開始日期",
       "due_date": "截止日期",

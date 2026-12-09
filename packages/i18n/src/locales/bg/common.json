@@ -521,6 +521,7 @@
       "label": "Подреждане по",
       "manual": "Ръчно",
       "last_created": "Последно създадени",
+      "first_created": "First created",
       "last_updated": "Последно обновени",
       "start_date": "Начална дата",
       "due_date": "Краен срок",

@@ -521,6 +521,7 @@
       "label": "Сортировать по",
       "manual": "Вручную — Ранг",
       "last_created": "Последние созданные",
+      "first_created": "First created",
       "last_updated": "Последние обновленные",
       "start_date": "Дата начала",
       "due_date": "Срок выполнения",

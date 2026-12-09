@@ -521,6 +521,7 @@
       "label": "Sortuj według",
       "manual": "Ręcznie - Ranking",
       "last_created": "Last created",
+      "first_created": "First created",
       "last_updated": "Last updated",
       "start_date": "Data rozpoczęcia",
       "due_date": "Termin",

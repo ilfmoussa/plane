@@ -36,6 +36,7 @@ export interface IProjectIssues extends IBaseIssuesStore {
     projectId: string,
     loadType: TLoader
   ) => Promise<TIssuesResponse | undefined>;
+  syncRecentIssues: (workspaceSlug: string, projectId: string) => Promise<void>;
   fetchNextIssues: (
     workspaceSlug: string,
     projectId: string,
@@ -182,6 +183,31 @@ export class ProjectIssues extends BaseIssuesStore implements IProjectIssues {
   ) => {
     if (!this.paginationOptions) return;
     return await this.fetchIssues(workspaceSlug, projectId, loadType, this.paginationOptions, true);
+  };
+
+  /**
+   * Fork « factory » : les tickets sont déplacés par des agents, par l'API.
+   * Lit les derniers tickets modifiés et ne retouche que ceux qui ont changé : le tableau n'est ni vidé ni rechargé.
+   */
+  syncRecentIssues = async (workspaceSlug: string, projectId: string) => {
+    if (!this.paginationOptions || !this.groupedIssueIds) return;
+    const response = await this.issueService.getIssues(workspaceSlug, projectId, {
+      order_by: "-updated_at",
+      per_page: "30",
+      cursor: "30:0:0",
+    });
+    const { issueList } = this.processIssueResponse(response);
+    for (const issue of issueList) {
+      const known = this.rootIssueStore.issues.getIssueById(issue.id);
+      if (!known) {
+        this.addIssue(issue);
+        continue;
+      }
+      if (known.updated_at === issue.updated_at) continue;
+      const before = { ...known };
+      this.rootIssueStore.issues.updateIssue(issue.id, issue);
+      this.updateIssueList(issue, before);
+    }
   };
 
   /**

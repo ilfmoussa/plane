@@ -9,6 +9,9 @@
 
 export const AUTO_REFRESH_INTERVAL = 30_000;
 
+// Le tableau ne relit que les derniers tickets modifiés : c'est léger, donc fréquent.
+export const BOARD_SYNC_INTERVAL = 5_000;
+
 /** Vrai quand un rechargement gênerait : onglet caché, ou saisie en cours. */
 export const isAutoRefreshPaused = (): boolean => {
   if (typeof document === "undefined") return true;

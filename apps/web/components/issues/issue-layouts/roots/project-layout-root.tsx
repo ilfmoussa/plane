@@ -16,7 +16,7 @@ import { Spinner } from "@plane/blocks/spinner";
 import { ProjectLevelWorkItemFiltersHOC } from "@/components/work-item-filters/filters-hoc/project-level";
 import { WorkItemFiltersRow } from "@/components/work-item-filters/filters-row";
 // hooks
-import { AUTO_REFRESH_INTERVAL, isAutoRefreshPaused } from "@/helpers/auto-refresh.helper";
+import { BOARD_SYNC_INTERVAL, isAutoRefreshPaused } from "@/helpers/auto-refresh.helper";
 import { useIssues } from "@/hooks/store/use-issues";
 import { IssuesStoreContext } from "@/hooks/use-issue-layout-store";
 // local imports
@@ -65,13 +65,13 @@ export const ProjectLayoutRoot = observer(function ProjectLayoutRoot() {
     { revalidateIfStale: false, revalidateOnFocus: false }
   );
 
-  // fork « factory » : recharge les tickets en arrière-plan, avec la pagination en place
+  // fork « factory » : suit les tickets que les agents déplacent, sans recharger le tableau
   useEffect(() => {
     if (!workspaceSlug || !projectId) return;
     const timer = setInterval(() => {
       if (isAutoRefreshPaused()) return;
-      issues?.fetchIssuesWithExistingPagination(workspaceSlug, projectId, "mutation")?.catch(() => {});
-    }, AUTO_REFRESH_INTERVAL);
+      issues?.syncRecentIssues(workspaceSlug, projectId)?.catch(() => {});
+    }, BOARD_SYNC_INTERVAL);
     return () => clearInterval(timer);
   }, [issues, workspaceSlug, projectId]);
 

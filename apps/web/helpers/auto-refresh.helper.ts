@@ -4,10 +4,8 @@
  * See the LICENSE file for details.
  */
 
-// Fork « factory » : les tickets sont modifiés par des agents, par l'API. Le tableau et la page
-// d'un ticket se rechargent donc seuls, en arrière-plan, tant que l'utilisateur n'écrit pas.
-
-export const AUTO_REFRESH_INTERVAL = 30_000;
+// Fork « factory » : les tickets sont modifiés par des agents, par l'API. Le tableau suit donc
+// seul les tickets déplacés. Un ticket ouvert n'est jamais rechargé : on le lit sans être dérangé.
 
 // Le tableau ne relit que les derniers tickets modifiés : c'est léger, donc fréquent.
 export const BOARD_SYNC_INTERVAL = 5_000;

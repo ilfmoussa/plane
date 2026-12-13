@@ -197,7 +197,10 @@ export class ProjectIssues extends BaseIssuesStore implements IProjectIssues {
       cursor: "30:0:0",
     });
     const { issueList } = this.processIssueResponse(response);
+    // Le ticket ouvert dans le panneau n'est pas retouché : on le lit sans être dérangé.
+    const openedId = this.rootIssueStore.issueDetail.peekIssue?.issueId;
     for (const issue of issueList) {
+      if (issue.id === openedId) continue;
       const known = this.rootIssueStore.issues.getIssueById(issue.id);
       if (!known) {
         this.addIssue(issue);

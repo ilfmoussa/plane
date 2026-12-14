@@ -117,6 +117,8 @@ export class ProfileIssuesFilter extends IssueFilterHelperStore implements IProf
       userFilters?.displayFilters,
       filteredParams
     );
+    // fork « factory » : « Your work » montre aussi les sous-tickets (un slice attribué à Ilf attend sa réponse).
+    filteredRouteParams.sub_issue = true;
 
     return filteredRouteParams;
   }
